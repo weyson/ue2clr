@@ -1,0 +1,23 @@
+{
+	"FileVersion": 3,
+	"Version": 1,
+	"VersionName": "0.5.0",
+	"FriendlyName": "ue2clr",
+	"Description": "Use C# to implement Unreal Engine game logic. Hosts .NET 8 CoreCLR in-process, generates reflection bindings, and supports assembly-level hot reload.",
+	"Category": "Scripting",
+	"CreatedBy": "ue2clr",
+	"CreatedByURL": "",
+	"DocsURL": "",
+	"MarketplaceURL": "",
+	"SupportURL": "",
+	"CanContainContent": false,
+	"IsBetaVersion": true,
+	"Installed": false,
+	"Modules": [
+		{
+			"Name": "ue2clr",
+			"Type": "Runtime",
+			"LoadingPhase": "Default"
+		}
+	]
+}

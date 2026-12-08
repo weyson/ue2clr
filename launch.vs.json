@@ -1,0 +1,22 @@
+{
+  "version": "0.2.1",
+  "defaultVsConfiguration": "Debug",
+  "configurations": [
+    {
+      "type": "coreclr",
+      "request": "attach",
+      "name": "Attach to UnrealEditor (Managed C#)",
+      "project": "Managed\\ue2clr.Core\\ue2clr.Core.csproj",
+      "processName": "UnrealEditor.exe",
+      "description": "附加到正在运行的 Unreal 编辑器的 CoreCLR，可对 ue2clr.Core 与 GameLogic 命中断点。使用前请先启动编辑器。"
+    },
+    {
+      "type": "coreclr",
+      "request": "attach",
+      "name": "Attach to UnrealEditor (by PID)",
+      "project": "Managed\\GameLogic\\GameLogic.csproj",
+      "processId": 0,
+      "description": "按进程 ID 附加（processId 需替换为编辑器实际 PID）。"
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <RootNamespace>GameLogic</RootNamespace>
+    <AssemblyName>GameLogic</AssemblyName>
+    <!-- 调试支持：始终产出可移植 PDB，供 VS 附加调试使用 -->
+    <DebugType>portable</DebugType>
+    <DebugSymbols>true</DebugSymbols>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- 引用稳定层：ue2clr.Core（默认 ALC，跨热重载不卸载） -->
+    <ProjectReference Include="..\ue2clr.Core\ue2clr.Core.csproj" />
+  </ItemGroup>
+
+  <!-- 构建后把 dll + pdb 复制到插件 Managed 目录（热重载监视此文件） -->
+  <Target Name="CopyToManaged" AfterTargets="Build">
+    <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(MSBuildProjectDirectory)\..\" />
+    <Copy SourceFiles="$(TargetDir)$(TargetName).pdb" DestinationFolder="$(MSBuildProjectDirectory)\..\" Condition="Exists('$(TargetDir)$(TargetName).pdb')" />
+  </Target>
+
+</Project>

@@ -1,0 +1,24 @@
+# .NET 构建产物
+**/bin/
+**/obj/
+**/*.user
+*.suo
+
+# UE / IDE 临时
+DerivedDataCache/
+Intermediate/
+Build/
+.vs/
+.vscode/
+*.VC.db
+*.opensdf
+
+# 随包 .NET 运行时（由 Tools/package-dotnet-runtime.ps1 生成，不入库）
+Runtime/
+
+# 绑定生成器临时输出（可由 sample_reflection.json 重新生成）
+Tools/BindingGenerator/output/
+
+# 操作系统 / 临时文件
+Thumbs.db
+.DS_Store

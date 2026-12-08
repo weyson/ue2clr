@@ -1,0 +1,79 @@
+{
+  "version": "1.0",
+  "classes": [
+    {
+      "name": "AMyPlayer",
+      "namespace": "MyGame",
+      "baseClass": "ACharacter",
+      "isBlueprintType": false,
+      "properties": [
+        { "name": "Health", "type": "float", "isEditable": true, "isReadWrite": true },
+        { "name": "Score", "type": "int32", "isEditable": true, "isReadWrite": true },
+        { "name": "IsAlive", "type": "bool", "isEditable": false, "isReadWrite": true }
+      ],
+      "functions": [
+        {
+          "name": "TakeDamage",
+          "returnType": "float",
+          "params": [
+            { "name": "amount", "type": "float", "isOut": false }
+          ],
+          "isBlueprintCallable": true,
+          "isVirtual": true,
+          "role": "hook"
+        },
+        {
+          "name": "Heal",
+          "returnType": "void",
+          "params": [
+            { "name": "amount", "type": "float", "isOut": false }
+          ],
+          "isBlueprintCallable": true,
+          "isVirtual": false,
+          "role": "hook"
+        },
+        {
+          "name": "RefreshStats",
+          "returnType": "float",
+          "params": [
+            { "name": "seed", "type": "float", "isOut": false }
+          ],
+          "isBlueprintCallable": false,
+          "isVirtual": false,
+          "role": "call"
+        }
+      ]
+    },
+    {
+      "name": "AEnemySpawner",
+      "namespace": "MyGame",
+      "baseClass": "AActor",
+      "isBlueprintType": false,
+      "properties": [
+        { "name": "SpawnInterval", "type": "float", "isEditable": true, "isReadWrite": true },
+        { "name": "MaxEnemies", "type": "int32", "isEditable": true, "isReadWrite": true }
+      ],
+      "functions": [
+        {
+          "name": "SpawnEnemy",
+          "returnType": "void",
+          "params": [],
+          "isBlueprintCallable": true,
+          "isVirtual": false,
+          "role": "hook"
+        }
+      ]
+    }
+  ],
+  "enums": [
+    {
+      "name": "EWeaponType",
+      "values": [
+        { "name": "Pistol", "value": 0 },
+        { "name": "Rifle", "value": 1 },
+        { "name": "Shotgun", "value": 2 }
+      ]
+    }
+  ],
+  "structs": []
+}

@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <RootNamespace>ue2clr.Core</RootNamespace>
+    <AssemblyName>ue2clr.Core</AssemblyName>
+    <!-- 生成 self-contained 友好的 runtimeconfig -->
+    <RuntimeIdentifiers>win-x64</RuntimeIdentifiers>
+    <!-- 调试支持：始终产出可移植 PDB，供 VS 附加调试使用 -->
+    <DebugType>portable</DebugType>
+    <DebugSymbols>true</DebugSymbols>
+    <!-- CLR 宿主需要 <asm>.runtimeconfig.json 初始化运行时，类库默认不生成 -->
+    <GenerateRuntimeConfigurationFiles>true</GenerateRuntimeConfigurationFiles>
+  </PropertyGroup>
+
+  <!-- 构建后把 dll + pdb + runtimeconfig.json 复制到插件 Managed 目录（UE 运行时从这里加载） -->
+  <Target Name="CopyToManaged" AfterTargets="Build">
+    <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(MSBuildProjectDirectory)\..\" />
+    <Copy SourceFiles="$(TargetDir)$(TargetName).pdb" DestinationFolder="$(MSBuildProjectDirectory)\..\" Condition="Exists('$(TargetDir)$(TargetName).pdb')" />
+    <Copy SourceFiles="$(TargetDir)$(TargetName).runtimeconfig.json" DestinationFolder="$(MSBuildProjectDirectory)\..\" Condition="Exists('$(TargetDir)$(TargetName).runtimeconfig.json')" />
+  </Target>
+
+</Project>
